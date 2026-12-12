@@ -227,9 +227,6 @@ dist
 .yarn/install-state.gz
 .pnp.*
 
-### dotenv ###
-.env
-
 # End of https://mrkandreev.name/snippets/gitignore-generator/#WebStorm,Node,dotenv
 
 534F520602C22B3314F7C39EE5F05D898EC6B644554D.ico
