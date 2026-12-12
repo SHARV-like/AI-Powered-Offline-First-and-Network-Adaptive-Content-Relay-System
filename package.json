@@ -1,0 +1,20 @@
+{
+  "name": "clipboard-terminal",
+  "version": "0.1.0",
+  "description": "Terminal-based clipboard sharing over local and remote networks.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "Sharv",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  }
+}
