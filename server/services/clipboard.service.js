@@ -1,18 +1,24 @@
 // performs actual clipboard operations
-import {randomUUID} from "node:crypto";
+// import {randomUUID} from "node:crypto";
+
+import {generatePasscode} from "../utils/passcode.js";
 
 const clipboardStore = new Map();
 
 export const saveClipboard = (text) => {
-    const id = randomUUID();
+    let passcode;
+
+    do {
+        passcode = generatePasscode();
+    }while (clipboardStore.has(passcode))
 
     const clipboard = {
-        id,
+        passcode,
         text,
         createdAt: new Date().toISOString()
     };
 
-    clipboardStore.set(id, clipboard);
+    clipboardStore.set(passcode, clipboard);
 
     return clipboard;
 

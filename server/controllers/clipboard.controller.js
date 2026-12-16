@@ -1,5 +1,4 @@
 import {saveClipboard} from "../services/clipboard.service.js";
-import {json} from "express";
 
 export const createClipboard = (req, res) => {
     const {text} = req.body;
@@ -30,7 +29,7 @@ export const createClipboard = (req, res) => {
             success : true,
             message : "Clipboard created successfully",
             data : {
-                clipboardId : clipboard.id,
+                passcode : clipboard.passcode,
                 createdAt : clipboard.createdAt
             }
         }
