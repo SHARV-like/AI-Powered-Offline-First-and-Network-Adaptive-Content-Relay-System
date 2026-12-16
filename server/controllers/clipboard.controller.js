@@ -52,6 +52,8 @@ export const retrieveClipboard = (req, res) => {
 
     const clipboard = getClipboard(passcode);
 
+    console.log(clipboard);
+
     if (!clipboard){
         return res.status(404).json(
             {

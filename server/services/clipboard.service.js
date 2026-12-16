@@ -1,26 +1,41 @@
 // performs actual clipboard operations
 // import {randomUUID} from "node:crypto";
 
+import db from "../database/db.js";
 import {generatePasscode} from "../utils/passcode.js";
 
-const clipboardStore = new Map();
+// const clipboardStore = new Map();
+
+const insertClipboard = db.prepare(`
+    INSERT INTO clipboards (passcode, text, created_at)
+    VALUES (?, ?, ?)
+    ON CONFLICT(passcode) DO NOTHING
+`);
+
+const selectClipboard = db.prepare(`
+    SELECT passcode, text, created_at AS createdAt
+    FROM clipboards
+    WHERE passcode = ?
+`)
 
 export const saveClipboard = (text) => {
     let passcode;
+    let result;
+
+    const createdAt = new Date().toISOString();
 
     do {
         passcode = generatePasscode();
-    }while (clipboardStore.has(passcode))
+        result = insertClipboard.run(passcode, text, createdAt);
+    }while (result.changes === 0)
 
-    const clipboard = {
+    // clipboardStore.set(passcode, clipboard);
+
+    return {
         passcode,
         text,
-        createdAt: new Date().toISOString()
+        createdAt
     };
-
-    clipboardStore.set(passcode, clipboard);
-
-    return clipboard;
 
     /*
      * Why returned clipboard ?
@@ -30,6 +45,6 @@ export const saveClipboard = (text) => {
 
 
 export const getClipboard = (passcode) => {
-    return clipboardStore.get(passcode);
+    return selectClipboard.get(passcode);
 }
 
