@@ -1,5 +1,6 @@
 import express from "express";
 import dotenv from "dotenv";
+import clipboardRoutes from "./routes/clipboard.routes.js";
 
 dotenv.config();
 
@@ -22,6 +23,9 @@ app.get("/", (req, res) => {
         message : "Clipboard Terminal Server is running"
     });
 });
+
+// Mounts all clipboard-related routes under the /api/clipboard base path.
+app.use("/api/clipboard", clipboardRoutes); // "/api/clipboard" -> mounting prefix
 
 app.listen(PORT, HOST, () => {
     console.log(`Server is running at http://${HOST}:${PORT}`);
