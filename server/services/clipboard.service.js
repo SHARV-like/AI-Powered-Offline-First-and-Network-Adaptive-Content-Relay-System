@@ -29,9 +29,7 @@ export const saveClipboard = (text) => {
 }
 
 
-// if I had returned "id" from the "saveClipboard()":
-/*
-    export const getClipboard = (id) => {
-    return clipboardStore.get(id);
-    }
- */
+export const getClipboard = (passcode) => {
+    return clipboardStore.get(passcode);
+}
+

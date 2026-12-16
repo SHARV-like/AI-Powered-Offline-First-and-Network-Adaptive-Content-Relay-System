@@ -1,4 +1,4 @@
-import {saveClipboard} from "../services/clipboard.service.js";
+import {saveClipboard, getClipboard} from "../services/clipboard.service.js";
 
 export const createClipboard = (req, res) => {
     const {text} = req.body;
@@ -31,6 +31,43 @@ export const createClipboard = (req, res) => {
             data : {
                 passcode : clipboard.passcode,
                 createdAt : clipboard.createdAt
+            }
+        }
+    );
+}
+
+export const retrieveClipboard = (req, res) => {
+    const passcode = req.params.passcode.toUpperCase();
+
+    res.set("Cache-Control", "no-store");
+
+    if (!/^[A-HJ-NP-Z2-9]{8}$/.test(passcode)){
+        return res.status(400).json(
+            {
+                success : false,
+                message : "Invalid passcode format"
+            }
+        );
+    }
+
+    const clipboard = getClipboard(passcode);
+
+    if (!clipboard){
+        return res.status(404).json(
+            {
+                success : false,
+                message : "Clipboard not found"
+            }
+        );
+    }
+
+    return res.status(200).json(
+        {
+            success : true,
+            message : "Clipboard retrieve successfully",
+            data : {
+                 text : clipboard.text,
+                createdAt: clipboard.createdAt
             }
         }
     );
